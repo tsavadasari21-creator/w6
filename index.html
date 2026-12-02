@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wali, AI and ML portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#ffffff,#211e1b);--ink:light-dark(#111,#ece8e2);
+--mute:light-dark(#5b5650,#a59f97);--rule:light-dark(#111,#ece8e2);--hair:light-dark(#cfcac2,#3a3530);
+--brick:light-dark(#c8371e,#ef6a4f);--ok:light-dark(#1d6b45,#5cc08a);--soft:light-dark(#f3f1ed,#2a2622)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+a:hover{color:var(--brick)}
+:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.band.white{background:var(--panel)}
+.band+.band{border-top:1px solid var(--hair)}
+h1,h2{font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:17px}
+.small{font-size:13px;color:var(--mute)}
+.kicker{font-size:14px;color:var(--brick);font-weight:700;margin-bottom:8px}
+nav.top{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav.top .wrap{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav.top b{margin-right:auto;font-size:17px}
+nav.top a{text-decoration:none;font-size:15px;padding:6px 0;min-height:32px;display:inline-flex;align-items:center}
+nav.top a:hover{color:var(--brick)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);font-weight:700;text-decoration:none;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn.fill{background:var(--brick);border-color:var(--brick);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;font-size:14px;padding:8px 10px 8px 0;border-bottom:2px solid var(--rule);vertical-align:bottom}
+td{padding:12px 10px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+tr:last-child td{border-bottom:2px solid var(--rule)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.index{background:var(--panel);padding:20px clamp(16px,2.5vw,28px);border:1px solid var(--hair)}
+.index td:first-child{font-weight:700;white-space:nowrap}
+.live{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:18px;font-size:14px;color:var(--mute)}
+.live b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 40px}
+.skill{padding:12px 0;border-bottom:1px solid var(--hair)}
+.skill .row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.meter{height:10px;background:var(--soft);border:1px solid var(--hair);margin:8px 0 6px}
+.meter i{display:block;height:100%;background:var(--ink)}
+.lvl{font-size:13px;font-weight:700;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tag{font-size:13px;border:1px solid var(--ink);padding:3px 10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+input[type=search]{min-height:44px;font:inherit;font-size:16px;padding:0 12px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);flex:1 1 220px}
+.tl{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.tl li{border-bottom:1px solid var(--hair)}
+.tl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:5.5em 9em minmax(0,1fr) 1.5em;gap:12px;width:100%;padding:14px 0;align-items:baseline}
+.tl button:focus-visible{outline:3px solid var(--brick)}
+.yr{font-weight:700;font-size:20px;font-variant-numeric:tabular-nums}
+.era{font-size:13px;color:var(--mute)}
+.tl .t{font-weight:700}
+.tl .pm{font-weight:700;text-align:right}
+.tl .body{padding:0 0 16px calc(5.5em + 9em + 24px);display:none}
+.tl li.open .body{display:block}
+.why{border-left:3px solid var(--brick);padding-left:12px;margin-top:6px}
+.audit{background:var(--panel);border:1px solid var(--hair);padding:18px clamp(14px,2.5vw,28px)}
+.audit tbody tr{cursor:pointer}
+.audit tbody tr:hover td{background:var(--soft)}
+.audit tbody tr.sel td{background:var(--soft)}
+.audit tbody tr.sel td:first-child{box-shadow:inset 4px 0 var(--brick);padding-left:10px}
+.pass{color:var(--ok);font-weight:700}.fail{color:var(--brick);font-weight:700}
+.sim{display:inline-block;font-size:13px;font-weight:700;background:var(--brick);color:#fff;padding:2px 8px;margin-bottom:10px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;margin-top:22px}
+.bars .r{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars .track{position:relative;height:22px;background:var(--soft)}
+.bars .track i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bars .track i.el{background:var(--brick)}
+.bars .track s{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--mute)}
+.heat{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:4px;margin-top:8px}
+.cell{padding:8px;font-size:13px;line-height:1.3;border:2px solid transparent}
+.cell b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.cell.flag{border-color:var(--ink)}
+.dpd{position:relative;height:56px;margin-top:10px;background:var(--soft)}
+.dpd .band{position:absolute;top:0;bottom:0;background:light-dark(#d9eadf,#203a2b);padding:0}
+.dpd .rng{position:absolute;top:26px;height:4px;background:var(--ink)}
+.dpd .pt{position:absolute;top:20px;width:16px;height:16px;border-radius:50%;background:var(--brick);transform:translateX(-50%)}
+.dpd .zero{position:absolute;top:0;bottom:0;border-left:1px solid var(--ink)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.verdict{font-size:17px;font-weight:700;margin:6px 0 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{padding:12px 0 12px 0;border-bottom:1px solid var(--hair)}
+.cs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
+.fb{border:2px dashed var(--hair);padding:22px;background:var(--panel)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.legend button{min-height:44px;padding:0 14px;border:1px solid var(--hair);background:var(--panel);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.legend button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:700}
+.sw{width:12px;height:12px;display:inline-block;flex:none}
+.mix .r{display:grid;grid-template-columns:3.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.stackbar{display:flex;height:30px;background:var(--soft)}
+.stackbar i{display:block;height:100%;transition:opacity .25s}
+.stackbar i.dim{opacity:.18}
+.readout{font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;margin:4px 0 8px}
+.tone{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:10px}
+.tone div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px}
+.tone i{display:block;width:70%;background:var(--ink)}
+.tone i.post{background:var(--brick)}
+.tone b{font-variant-numeric:tabular-nums}
+.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:0;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);margin-top:18px}
+.pipe div{padding:12px 12px 12px 0;border-right:1px solid var(--hair)}
+.pipe div:last-child{border-right:0}
+.pipe b{display:block}
+.words{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:8px}
+.words span{color:var(--brick);line-height:1.1}
+.take{list-style:none;padding:0;margin:0}
+.take li{padding:10px 0;border-bottom:1px solid var(--hair)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));border-top:2px solid var(--rule);border-bottom:2px solid var(--rule);margin:18px 0}
+.kpis div{padding:14px 14px 14px 0;border-right:1px solid var(--hair)}
+.kpis div+div{padding-left:14px}
+.kpis div:last-child{border-right:0}
+.kpis b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.1;font-variant-numeric:tabular-nums}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.opts button{min-height:64px;padding:10px 14px;border:1px solid var(--ink);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;text-align:left;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.opts small{display:block;font-weight:400;font-size:13px}
+.ver{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;color:#fff;margin-bottom:8px}
+.yes{color:var(--ok);font-weight:700}.no{color:var(--brick);font-weight:700}
+.msg{background:var(--soft);border-left:4px solid var(--brick);padding:16px 18px;margin-top:12px}
+.msg dl{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px 14px;margin:0}
+.msg dt{font-weight:700;font-size:14px}
+.msg dd{margin:0}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0;border-top:2px solid var(--rule);border-bottom:2px solid var(--rule)}
+.layers div{padding:14px 14px 14px 0;border-right:1px solid var(--hair)}
+.layers div+div{padding-left:14px}
+.layers div:last-child{border-right:0}
+.layers ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+footer{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px);font-size:14px}
+@media(max-width:900px){.hero,.detail,.cs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ table{font-size:13px}
+ .tl button{grid-template-columns:4em minmax(0,1fr) 1.2em}
+ .tl .era{display:none}
+ .tl .body{padding-left:0}
+ .bars .r{grid-template-columns:6em minmax(0,1fr) 2.6em}
+ .opts{grid-template-columns:minmax(0,1fr)}
+ .kpis div{border-right:0;border-bottom:1px solid var(--hair)}.kpis div+div{padding-left:0}
+ .layers div{border-right:0;border-bottom:1px solid var(--hair)}.layers div+div{padding-left:0}
+ .msg dl{grid-template-columns:minmax(0,1fr);gap:2px}.msg dd{margin-bottom:8px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
+ .stack tr{border-bottom:1px solid var(--hair)}
+}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="top" aria-label="Sections"><div class="wrap">
+ <b>Wali</b>
+ <a href="#about">About</a><a href="#skills">Skills</a><a href="#artifact-1">Artifact 1</a><a href="#artifact-2">Artifact 2</a><a href="#artifact-3">Artifact 3</a><a href="#artifact-4">Artifact 4</a><a href="#artifact-5">Artifact 5</a><a href="#feedback">Feedback</a><a href="#reflection">Reflection</a>
+</div></nav>
+
+<header class="band" id="about"><div class="wrap hero">
+ <div>
+  <div class="kicker" id="greet">Welcome to my portfolio</div>
+  <h1>Wali builds, audits and explains machine learning.</h1>
+  <p class="lede">I am a student working toward a career in AI and machine learning. I want to work on teams that test models before they reach real people: checking that a system is accurate, checking that it is fair, and explaining both to people who do not work in the field.</p>
+  <p>What I bring: I research quickly, I turn large amounts of text and data into findings others can use, and I report limits honestly, including when a result is not yet proven.</p>
+  <div class="btns"><a class="btn fill" href="#artifact-1">Start with Artifact 1</a><a class="btn" href="#artifact-5">See the newest: AI customer experience</a></div>
+ </div>
+ <div class="index">
+  <h3>What is in this portfolio</h3>
+  <table class="stack">
+   <thead><tr><th>Entry</th><th>Skill it shows</th><th>Written for</th></tr></thead>
+   <tbody>
+    <tr><td><a href="#artifact-1">Artifact 1</a></td><td>Research and synthesis: 70 years of AI turned into one searchable timeline</td><td>Recruiters and hiring managers</td></tr>
+    <tr><td><a href="#artifact-2">Artifact 2</a></td><td>Responsible AI: a fairness audit design comparing three language models</td><td>ML engineers and responsible-AI leads</td></tr>
+    <tr><td><a href="#artifact-3">Artifact 3</a></td><td>NLP and text mining: topic modeling and sentiment analysis across five years of research abstracts</td><td>Educators and school leaders</td></tr>
+    <tr><td><a href="#artifact-4">Artifact 4</a></td><td>AI strategy and governance: a board recommendation on scaling AI in Klarna's marketing</td><td>Business executives and board members</td></tr>
+    <tr><td><a href="#artifact-5">Artifact 5</a></td><td>Human-centered AI design: predictive alerts, autonomous delivery and voice assistants at DHL</td><td>Customer experience and product teams</td></tr>
+    <tr><td><a href="#skills">Skills</a></td><td>Self-assessed levels and the tools I use</td><td>Anyone screening candidates</td></tr>
+    <tr><td><a href="#reflection">Reflection</a></td><td>Why I chose each artifact and what I would change</td><td>My instructor and future me</td></tr>
+   </tbody>
+  </table>
+  <div class="live" aria-live="off">
+   <span><span class="dot"></span>Wali's time (IST) <b id="clk">--:--:--</b></span>
+   <span>Your time <b id="clk2">--:--:--</b></span>
+   <span>Time on page <b id="top">00:00</b></span>
+   <span><b id="doy">--</b></span>
+  </div>
+ </div>
+</div></header>
+
+<section class="band white" id="skills"><div class="wrap">
+ <h2>Skills I am building, rated honestly</h2>
+ <p>Levels are my own assessment against what an entry-level ML role asks for. I update them as each new artifact gives me evidence.</p>
+ <div class="grid2" id="skillList"></div>
+ <div class="tools" id="toolList" aria-label="Tools and technologies"></div>
+</div></section>
+
+<section class="band" id="artifact-1"><div class="wrap">
+ <div class="kicker">Artifact 1 · Audience: recruiters and hiring managers</div>
+ <h2>Seventy years of AI and ML, on one page</h2>
+ <p>A timeline of the moments that shaped the field. Filter by era, search by keyword, and open any entry to see why it matters to someone hiring for an AI or ML role.</p>
+ <div class="filters" role="group" aria-label="Filter by era" id="eras"></div>
+ <div class="filters"><label for="q" class="small">Search</label><input type="search" id="q" placeholder="Try transformer, Go, GPUs"><span class="small" id="count"></span></div>
+ <ul class="tl" id="tl"></ul>
+</div></section>
+
+<section class="band white" id="artifact-2"><div class="wrap">
+ <div class="kicker">Artifact 2 · Audience: ML engineers and responsible-AI leads</div>
+ <h2>Is the AI grader fair? A bias audit for automated essay scoring</h2>
+ <p class="lede">Schools use language models to score student essays. A model can agree with human graders overall and still score English learners (EL) lower than it should. I designed an audit that holds the essays constant, swaps the model, and reports fairness next to accuracy.</p>
+ <div class="audit">
+  <span class="sim">Simulated values</span>
+  <p class="small">These numbers show the report format from my study plan. They are not findings; the real run will replace them. Select a model to see its detail.</p>
+  <table class="stack" id="auditTable">
+   <thead><tr><th>Model</th><th class="num">Agreement, non-EL (QWK)</th><th class="num">Agreement, EL (QWK)</th><th class="num">Worst score shift (SMD)</th><th class="num">EL parity range (DPD)</th><th>Checks passed</th></tr></thead>
+   <tbody></tbody>
+  </table>
+  <div class="detail" id="detail"></div>
+ </div>
+
+ <div class="cs" style="margin-top:36px">
+  <div>
+   <h3>Context and goal</h3>
+   <p>This began as my research proposal for the course. Most audits test one scoring system on private data. I asked a narrower question: does the choice of model (BERT, RoBERTa, or a GPT-family embedding model) change how fairly essays are scored? The plan uses only open, anonymized data: the ASAP essay set for accuracy and PERSUADE 2.0, which records EL status, race and ethnicity, gender and economic disadvantage, for fairness.</p>
+   <h3 style="margin-top:18px">How to read the three checks</h3>
+   <p><b>Agreement (QWK)</b> is how closely the model matches human graders; .70 is a common minimum. <b>Score shift (SMD)</b> is how far machine scores sit from human scores for a group, in standard-deviation units; past ±0.10 gets flagged. <b>Parity (DPD)</b> is the gap between EL and non-EL writers in the share scored 4 or higher; the tolerance is ±0.05.</p>
+  </div>
+  <div>
+   <h3>Challenges and what I did</h3>
+   <ol class="steps">
+    <li><b>The standard benchmark has no demographics.</b> I paired it with PERSUADE 2.0 so accuracy and fairness come from data that can be checked.</li>
+    <li><b>"Fair" has competing definitions that can conflict.</b> I report three metrics side by side instead of picking the one that flatters a model.</li>
+    <li><b>Human grades may carry bias too.</b> I listed this as a limit and planned a second-rater comparison where the data allows it.</li>
+    <li><b>The models are not trained yet.</b> I built the full reporting format with simulated values, labeled on every view, so real output drops straight in.</li>
+   </ol>
+   <p style="margin-top:14px">Method: stratified 70/15/15 split, fine-tuning at learning rate 2e-5 for 4 epochs, five seeds per setting, bootstrap confidence intervals and Kruskal–Wallis tests. Python with transformers, scikit-learn, scipy and fairlearn.</p>
+   <p><a href="https://claude.ai/artifact/GG4aczECfJgxkzxXCFpMSb">Read the full study plan</a></p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="artifact-3"><div class="wrap">
+ <div class="kicker">Artifact 3 · Audience: educators and school leaders</div>
+ <h2>What five years of research say about AI in schools</h2>
+ <p class="lede">Hundreds of papers on AI in education appear every year, far more than a teacher or principal can read. I designed a text-mining study that reads about 1,000 open-access research abstracts from 2021 to 2025, sorts them into themes automatically, and measures whether the writing sounds hopeful or worried.</p>
+ <div class="audit">
+  <span class="sim">Simulated values</span>
+  <p class="small">These numbers show the report format from my study plan. They are not findings; the real run will replace them. Pick a theme to follow it through the years.</p>
+  <div class="legend" id="legend" role="group" aria-label="Choose a research theme"></div>
+  <div class="detail" style="margin-top:6px">
+   <div>
+    <h3>Share of each year's abstracts, by theme</h3>
+    <div class="mix" id="mix"></div>
+    <p class="small">Grey is six smaller themes combined. Each bar is one publication year.</p>
+   </div>
+   <div>
+    <h3 id="selName">Theme</h3>
+    <div class="readout" id="selRead"></div>
+    <p id="selText"></p>
+    <p class="small" id="selTone"></p>
+   </div>
+  </div>
+ </div>
+
+ <div class="detail" style="margin-top:28px">
+  <div>
+   <h3>What this means for a school</h3>
+   <ul class="take">
+    <li><b>The conversation moved fast.</b> Generative AI went from 5% of abstracts in 2022 to 24% in 2023, the year after ChatGPT came out, and reached 34% by 2025.</li>
+    <li><b>Older strengths got less attention.</b> Studies of tutoring systems and learning analytics fell to about half their 2021 share, though they still have the strongest evidence behind them.</li>
+    <li><b>The tone cooled.</b> Average sentiment dropped from 0.44 to 0.27 on a −1 to +1 scale. Researchers stayed positive overall but wrote more about risk.</li>
+    <li><b>Ethics now has a real place.</b> Ethics and integrity papers are close to neutral in tone and are growing every year. Expect more guidance on policy and assessment.</li>
+   </ul>
+  </div>
+  <div>
+   <h3>Tone of the research by year</h3>
+   <div class="tone" id="tone" role="img" aria-label="Mean sentiment by year: 0.42, 0.44, 0.31, 0.27, 0.29"></div>
+   <p class="small" style="margin-top:8px">Mean VADER sentiment score (0 is neutral, +1 very positive). Red bars are after ChatGPT's release in November 2022.</p>
+   <h3 style="margin-top:18px">Top words in the generative AI theme</h3>
+   <div class="words" id="words"></div>
+  </div>
+ </div>
+
+ <div class="pipe" aria-label="Pipeline">
+  <div><b>1. Collect</b><span class="small">ERIC, arXiv and DOAJ public APIs, 2021–2025</span></div>
+  <div><b>2. Screen</b><span class="small">Remove duplicates and off-topic records; hand-check 10%</span></div>
+  <div><b>3. Clean</b><span class="small">spaCy lemmas, stop words, bigrams like generative_ai</span></div>
+  <div><b>4. Find themes</b><span class="small">LDA with 5 to 25 topics, chosen by coherence score</span></div>
+  <div><b>5. Score tone</b><span class="small">VADER and TextBlob on the raw text</span></div>
+  <div><b>6. Connect</b><span class="small">networkx map of themes that appear together</span></div>
+ </div>
+
+ <div class="cs" style="margin-top:28px">
+  <div>
+   <h3>Context and goal</h3>
+   <p>This began as my capstone proposal. Systematic reviews of AI in education take months and rarely measure tone. I wanted a repeatable pipeline that maps the field's themes, shows how they connect, and tracks sentiment before and after generative AI arrived. It uses only public metadata, so anyone can rerun it each year.</p>
+   <p><a href="https://claude.ai/artifact/2hgSCwDYNj8mcT8b2Q5noe">Read the full study plan</a></p>
+  </div>
+  <div>
+   <h3>Challenges and what I did</h3>
+   <ol class="steps">
+    <li><b>Sentiment tools misread academic words.</b> VADER counts "bias" and "risk" as negative even when they are technical terms. I compare two tools and hand-read the most negative abstracts.</li>
+    <li><b>LDA themes depend on settings.</b> I choose the topic count by coherence score and plan a BERTopic model as a cross-check.</li>
+    <li><b>Abstracts are written to sound positive, and open sources skip paywalled work.</b> I describe the result as open research, not the whole field.</li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="band white" id="artifact-4"><div class="wrap">
+ <div class="kicker">Artifact 4 · Audience: business executives and board members</div>
+ <h2>Klarna put AI at the center of its marketing. Should it keep scaling?</h2>
+ <p class="lede">A strategy brief written for a board. Klarna, the buy-now-pay-later company, rebuilt its marketing around generative AI and cut costs sharply. My job was to decide whether that is a lasting advantage or a short-term saving, and to recommend what the board should do next.</p>
+ <div class="kpis">
+  <div><b>−11%</b><span class="small">sales and marketing spend in Q1 2024, while running more campaigns</span></div>
+  <div><b>$10M</b><span class="small">yearly savings driven by AI, 37% of the total</span></div>
+  <div><b>7 days</b><span class="small">to produce campaign images, down from about 6 weeks</span></div>
+  <div><b>80%</b><span class="small">of marketing copy written by generative AI</span></div>
+ </div>
+ <p class="small">Figures are Klarna's own reported numbers from 2024 (Kelly, Marketing Dive, 2024), not independently audited.</p>
+
+ <div class="audit" style="margin-top:22px">
+  <h3>The board's three options</h3>
+  <p class="small">Select an option to see what happens next. My recommendation is marked.</p>
+  <div class="opts" id="opts" role="group" aria-label="Strategic options"></div>
+  <div id="optOut" aria-live="polite"></div>
+ </div>
+
+ <div class="detail" style="margin-top:28px">
+  <div>
+   <h3>Is the advantage lasting?</h3>
+   <p class="small" style="margin:0 0 6px">Tested with the resource-based view (Barney, 1991): an edge lasts only if it is valuable, rare and hard to copy.</p>
+   <table class="stack">
+    <thead><tr><th>Resource</th><th>Valuable</th><th>Rare</th><th>Hard to copy</th><th>Verdict</th></tr></thead>
+    <tbody id="vrio"></tbody>
+   </table>
+  </div>
+  <div>
+   <h3>The warning case inside Klarna</h3>
+   <p>In 2024 Klarna's AI assistant handled most customer chats and was said to equal 700 agents. By May 2025 the CEO admitted cost had been weighted too heavily and quality had dropped, and Klarna began hiring human agents again.</p>
+   <p><b>Why it matters for marketing:</b> the same mistake can happen more slowly. Poor service shows up in complaints within weeks; a weaker brand shows up in recall and pricing power over years, when it costs far more to fix.</p>
+   <h3 style="margin-top:18px">Guardrails I proposed</h3>
+   <ul class="take">
+    <li><b>Human review</b> for all brand-defining, regulated or credit-related content.</li>
+    <li><b>Reinvest at least half</b> of AI savings in testing, media and creative talent for 12 months.</li>
+    <li><b>Quarterly brand audits</b> against Affirm, Afterpay and PayPal; slow automation after two down quarters.</li>
+    <li><b>Several AI vendors</b>, so no single provider controls core workflows.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="cs" style="margin-top:28px">
+  <div>
+   <h3>Context and goal</h3>
+   <p>This began as a strategic intelligence brief for class. The class version followed an academic format. For this portfolio I rebuilt it the way a board reads: the decision first, four headline numbers, the options side by side, and the evidence after. I kept every figure tied to its source.</p>
+   <p><a href="https://claude.ai/artifact/H8ve8GbhUXCqVhq4ZogbN1">Read the full brief</a></p>
+  </div>
+  <div>
+   <h3>Challenges and what I did</h3>
+   <ol class="steps">
+    <li><b>The numbers look like a clear win.</b> I separated operational gains, which rivals can copy, from strategy, using Porter (1996) and the resource-based view.</li>
+    <li><b>Most figures are self-reported by Klarna.</b> I checked each against its cited source and said plainly that they are not audited.</li>
+    <li><b>I used an AI assistant to research and draft.</b> I kept the judgment calls, such as "scale, but redirect", for myself and verified every figure it surfaced.</li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="artifact-5"><div class="wrap">
+ <div class="kicker">Artifact 5 · Audience: customer experience and product teams</div>
+ <h2>AI that customers can feel: designing DHL's delay alerts, robot delivery and voice service</h2>
+ <p class="lede">DHL uses machine learning to predict air freight transit times up to a week ahead and to scan supply chains for risk. A prediction is only useful if it changes what the customer experiences. This case study asks three design questions: what to tell customers when the model flags a delay, what an autonomous delivery vehicle needs around it to work, and how a voice assistant can do more than track a parcel.</p>
+
+ <div class="audit">
+  <h3>1. The model predicts a delay. What does the customer hear?</h3>
+  <p class="small">Pick a cause to see the message I would send. Every message answers the same four questions. Example messages written for this portfolio.</p>
+  <div class="opts" id="causes" role="group" aria-label="Delay cause"></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="detail" style="margin-top:18px">
+   <div><h3>Why tell them first</h3><p>Service research finds that customers judge a company more fairly when it starts the recovery itself instead of waiting for a complaint (Smith et al., 1999). Many DHL customers are businesses whose production lines and stock depend on arrival dates. An early warning gives them time to act.</p></div>
+   <div><h3>Why not fix it quietly</h3><p>Customers can see tracking status themselves. A delay they discover on their own looks like something DHL hid, which damages trust more than the delay. A quiet fix can still move the delivery date and leave the customer no time to plan.</p></div>
+  </div>
+ </div>
+
+ <h3 style="margin-top:28px">2. An autonomous van only solves the drive. Four more layers make it work.</h3>
+ <div class="layers">
+  <div><b>Operate safely</b><ul><li>Regulatory approval and detailed maps</li><li>Reliable sensors</li><li>Remote centers where people take over for road work, weather or obstacles</li></ul></div>
+  <div><b>Hand over securely</b><ul><li>Locked compartments, one per customer</li><li>One-time PIN or QR code to open</li><li>Proof of delivery: time, location and a photo of the opened compartment</li></ul></div>
+  <div><b>Keep the customer informed</b><ul><li>Choose a delivery window</li><li>An alert when the van is close, since no driver will knock</li><li>Unclaimed parcels go to a locker or back to the depot</li></ul></div>
+  <div><b>Reach every door</b><ul><li>Curbside pickup for most homes</li><li>Sidewalk robots for the last stretch</li><li>A courier on board for apartments, heavy items, and elderly or disabled customers</li></ul></div>
+ </div>
+ <p class="small" style="margin-top:8px">Last-mile options drawn from Boysen et al. (2021).</p>
+
+ <div class="detail" style="margin-top:28px">
+  <div>
+   <h3>3. A voice assistant that ships, not just tracks</h3>
+   <table class="stack">
+    <thead><tr><th>Stage</th><th>What the customer says</th></tr></thead>
+    <tbody>
+     <tr><td><b>Before shipping</b></td><td>"Schedule a pickup for tomorrow morning." Get a rate quote, or create a label for a saved address.</td></tr>
+     <tr><td><b>In transit</b></td><td>"Leave it at the back door." Change the date, redirect the parcel, hear "your package is three stops away", pay customs duties.</td></tr>
+     <tr><td><b>After delivery</b></td><td>"Start a return." Confirm delivery through a smart doorbell or lock.</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <div>
+   <h3>Why it builds loyalty, and the guardrail it needs</h3>
+   <ul class="take">
+    <li><b>Habit.</b> A customer who can reroute a parcel in one sentence has little reason to switch carriers.</li>
+    <li><b>Access.</b> Voice helps older customers and people with visual or mobility impairments (Hoyer et al., 2020).</li>
+    <li><b>Security.</b> A spoken PIN before any redirect or payment, because one misdirected parcel undoes the trust the feature builds.</li>
+   </ul>
+  </div>
+ </div>
+
+ <div class="cs" style="margin-top:28px">
+  <div>
+   <h3>Context and goal</h3>
+   <p>This began as a written case analysis of DHL's use of AI, answering three questions in essay form. For this portfolio I turned each answer into something a product team could use: a message template, a checklist of what an autonomous delivery system needs, and a feature map by stage of the customer journey.</p>
+   <p><a href="https://claude.ai/artifact/EXE7v9oaMW1R3UnkAJTrxh">Read the full case analysis</a></p>
+  </div>
+  <div>
+   <h3>Challenges and what I did</h3>
+   <ol class="steps">
+    <li><b>The case is about technology, but the questions are about people.</b> I grounded each answer in customer-experience research rather than in what the tools can do.</li>
+    <li><b>Autonomous delivery is easy to over-promise.</b> I listed what must exist around the vehicle, including human operators and options for customers who cannot reach the curb.</li>
+    <li><b>New features add new risks.</b> I paired each convenience with a safeguard, such as PIN checks for voice redirects.</li>
+   </ol>
+  </div>
+ </div>
+</div></section>
+
+<section class="band white" id="feedback"><div class="wrap">
+ <h2>Feedback</h2>
+ <div class="fb">
+  <p><b>Quotes from my instructor and classmates will appear here once I have their permission.</b></p>
+  <p class="small" style="margin:0">I am asking a peer to try all five artifacts and tell me which entry or chart they opened first and what confused them. Their words, with their name and role, go here unedited.</p>
+ </div>
+</div></section>
+
+<section class="band" id="reflection"><div class="wrap">
+ <h2>Why these five artifacts work together</h2>
+ <p>Together they move from where AI came from (1), to whether a model is fair (2), what a body of research says (3), whether a business should invest (4), and how customers experience AI (5). Each is written for a different reader.</p>
+ <div class="grid2">
+  <div>
+   <h3>Artifact 1: the timeline</h3>
+   <p><b>Why I chose it.</b> It shows that I can research a broad topic, pick what matters, and organize it so a reader finds answers quickly.</p>
+   <p><b>Who it is for.</b> Hiring managers and recruiters who want proof that a candidate knows where today's tools came from. Each entry ends with a plain note on why it matters.</p>
+   <p><b>What I would improve.</b> Link each milestone to a primary source and test the page with a peer.</p>
+  </div>
+  <div>
+   <h3>Artifact 2: the bias audit</h3>
+   <p><b>Why I chose it.</b> It shows a different skill from the timeline: designing an evaluation, choosing metrics, and judging a model on fairness as well as accuracy. Every AI team needs that before a model reaches users.</p>
+   <p><b>Who it is for.</b> Technical readers who decide which models ship. For them I cut a long academic proposal down to one audit table with a plain verdict for each model, and kept the method details below it.</p>
+   <p><b>What I would improve.</b> Run the study on the real data and replace every simulated value, then publish the code so others can repeat it.</p>
+  </div>
+  <div>
+   <h3>Artifact 3: the text-mining study</h3>
+   <p><b>Why I chose it.</b> It adds a skill the first two do not show: natural language processing with unsupervised learning. The model finds themes on its own, and I then judge whether those themes and tone scores make sense.</p>
+   <p><b>Who it is for.</b> Teachers and school leaders, not engineers. I dropped the statistics jargon, led with four plain takeaways, and let readers follow one theme at a time instead of reading five charts.</p>
+   <p><b>What I would improve.</b> Collect the real corpus, add the before-and-after theme network, and ask a teacher which takeaway was most useful to them.</p>
+  </div>
+  <div>
+   <h3>Artifact 4: the Klarna strategy brief</h3>
+   <p><b>Why I chose it.</b> The first three artifacts are about how AI works. This one shows how a business should decide what to do with it: weighing savings against brand risk, testing whether an advantage will last, and setting governance rules.</p>
+   <p><b>Who it is for.</b> Executives and board members who decide budgets, not models. I put the decision first, cut the brief to four headline numbers and three options, and kept the theory in short tables.</p>
+   <p><b>What I would improve.</b> Add data on Klarna's results since its 2025 listing to test whether my recommendation held up, and ask someone with business experience to review it.</p>
+  </div>
+  <div>
+   <h3>Artifact 5: the DHL case study</h3>
+   <p><b>Why I chose it.</b> It shows human-centered AI design: turning a model's prediction into a message, a process and a feature that a customer actually experiences. None of the other artifacts covers that last step.</p>
+   <p><b>Who it is for.</b> Customer experience and product teams. I replaced essay answers with a message builder, a layered checklist and a feature map they could take into a design meeting.</p>
+   <p><b>What I would improve.</b> Test the delay messages with real customers and measure whether early alerts change complaint rates.</p>
+  </div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">Wali, AI and ML portfolio · Page loaded <span id="loaded"></span></div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* clock */
+const t0=Date.now();
+const fmt=(tz)=>new Date().toLocaleTimeString('en-GB',{timeZone:tz,hour12:false});
+const tick=()=>{
+ try{document.getElementById('clk').textContent=fmt('Asia/Kolkata')}catch(e){}
+ document.getElementById('clk2').textContent=new Date().toLocaleTimeString('en-GB',{hour12:false});
+ const s=Math.floor((Date.now()-t0)/1000);
+ document.getElementById('top').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+};
+tick();setInterval(tick,1000);
+const now=new Date(),start=new Date(now.getFullYear(),0,0);
+const doy=Math.floor((now-start)/864e5),days=(new Date(now.getFullYear(),1,29).getDate()===29)?366:365;
+document.getElementById('doy').textContent='Day '+doy+' of '+days;
+document.getElementById('loaded').textContent=now.toLocaleTimeString('en-GB',{hour12:false});
+const h=now.getHours();
+document.getElementById('greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', welcome to my portfolio';
+
+/* skills */
+const skills=[
+ ['Research and synthesis','Confident',80,'Turning many sources into one organized view (Artifact 1).'],
+ ['Plain-language explanation','Confident',80,'Writing for readers outside the field; every artifact has a plain verdict.'],
+ ['Model evaluation and fairness metrics','Developing',60,'QWK, SMD, parity and equalized odds, designed in Artifact 2.'],
+ ['Machine learning fundamentals','Developing',55,'Supervised and unsupervised learning, train/test splits, overfitting, metrics.'],
+ ['NLP and text mining','Developing',55,'Topic modeling (LDA), sentiment scoring and text cleaning, designed in Artifact 3.'],
+ ['AI strategy and governance','Developing',65,'Judging AI investments, lasting advantage and guardrails (Artifact 4).'],
+ ['Human-centered AI design','Developing',60,'Turning predictions into customer messages, processes and features (Artifact 5).'],
+ ['Generative AI tools','Developing',65,'Using assistants well, checking their output, knowing where they fail.'],
+ ['Python for data work','Learning',40,'pandas and scikit-learn basics; transformers is next.']
+];
+document.getElementById('skillList').innerHTML=skills.map(([n,l,p,d])=>`<div class="skill"><div class="row"><h3>${n}</h3><span class="lvl">${l}</span></div><div class="meter" role="img" aria-label="${n}: ${l}"><i style="width:${p}%"></i></div><p class="small" style="margin:0">${d}</p></div>`).join('');
+document.getElementById('toolList').innerHTML=['Python','pandas','scikit-learn','Hugging Face transformers','fairlearn','scipy','spaCy','gensim (LDA)','VADER and TextBlob','networkx','ChatGPT and Claude','HTML and CSS'].map(t=>`<span class="tag">${t}</span>`).join('');
+
+/* timeline */
+const T=[
+ [1950,'Foundations','Turing proposes the imitation game','Alan Turing publishes a paper asking whether machines can think, and proposes a conversation test to judge it.','It framed the question every AI team still faces: how do we know the system works? Evaluation is a core job skill.'],
+ [1956,'Foundations','Dartmouth workshop names the field','John McCarthy and colleagues organize a summer workshop and coin the term artificial intelligence.','It explains why "AI" covers so many methods, and why job titles in the field vary so much.'],
+ [1958,'Foundations','Rosenblatt builds the perceptron','Frank Rosenblatt demonstrates a simple neural network that learns to classify inputs from examples.','Every neural network in production today descends from this idea of learning weights from examples.'],
+ [1986,'Learning','Backpropagation gets popular','Rumelhart, Hinton and Williams show that multi-layer networks can be trained by passing errors backward through layers.','It is the training method behind nearly all modern deep learning, so candidates are expected to understand it.'],
+ [1997,'Learning','Deep Blue beats Kasparov','IBM\'s chess computer defeats the world champion in a six-game match.','Narrow, well-defined problems fall first. That is still a good rule for scoping an AI project.'],
+ [2012,'Deep learning','AlexNet wins ImageNet','A deep convolutional network trained on GPUs cuts image classification error far below the competition.','Data plus GPUs plus deep networks proved decisive and started the hiring wave the field is still in.'],
+ [2014,'Deep learning','Generative adversarial networks','Ian Goodfellow and colleagues introduce two networks that train against each other to generate realistic images.','This opened generative AI, along with the deepfake risks teams now have to manage.'],
+ [2016,'Deep learning','AlphaGo beats Lee Sedol','DeepMind\'s system defeats a top Go player using deep networks and reinforcement learning.','Reinforcement learning at scale; related ideas are used to tune today\'s chat assistants.'],
+ [2017,'Foundation models','The Transformer architecture','Google researchers publish Attention Is All You Need, replacing recurrence with attention.','Nearly every large language model is built on it, including the three models in Artifact 2.'],
+ [2018,'Foundation models','BERT and pretrained language models','Google releases BERT, which is pretrained on large text and then adapted to many language tasks.','Pretrain, then fine-tune became the standard workflow. I plan to fine-tune BERT in Artifact 2.'],
+ [2020,'Foundation models','GPT-3 shows few-shot learning','OpenAI releases a 175 billion parameter model that performs new tasks from a few examples in the prompt.','Prompting became a way to program, so writing and testing prompts became a workplace skill.'],
+ [2022,'Foundation models','ChatGPT and open image models reach the public','ChatGPT and Stable Diffusion put text and image generation in the hands of millions of non-experts.','AI moved from labs into every team, and those teams need people who can explain it plainly.'],
+ [2024,'Foundation models','Assistants start to use tools and act','Models gain longer context, stronger reasoning and the ability to call tools, browse and carry out multi-step tasks.','As systems act on their own, testing and oversight matter more, which is why I built Artifact 2.']
+];
+const eras=['All','Foundations','Learning','Deep learning','Foundation models'];
+let era='All';const yr=now.getFullYear();
+const eraBox=document.getElementById('eras'),q=document.getElementById('q'),tl=document.getElementById('tl');
+const drawEras=()=>{eraBox.innerHTML=eras.map(e=>`<button class="chip" aria-pressed="${e===era}" data-e="${e}">${e}</button>`).join('')};
+const drawTL=()=>{
+ const s=q.value.trim().toLowerCase();
+ const rows=T.filter(r=>(era==='All'||r[1]===era)&&(!s||r.join(' ').toLowerCase().includes(s)));
+ tl.innerHTML=rows.length?rows.map(([y,e,t,d,w],i)=>`<li><button aria-expanded="false" id="tl${y}"><span class="yr">${y}</span><span class="era">${e} · ${yr-y}y ago</span><span class="t">${esc(t)}</span><span class="pm" aria-hidden="true">+</span></button><div class="body"><p>${esc(d)}</p><p class="why"><b>Why it matters for hiring:</b> ${esc(w)}</p></div></li>`).join(''):'<li style="padding:16px 0">No milestones match. Clear the search or pick another era.</li>';
+ document.getElementById('count').textContent=rows.length+' of '+T.length+' milestones';
+};
+eraBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;era=b.dataset.e;drawEras();drawTL()});
+q.addEventListener('input',drawTL);
+tl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const li=b.parentElement;const o=li.classList.toggle('open');b.setAttribute('aria-expanded',o);b.querySelector('.pm').textContent=o?'−':'+'});
+drawEras();drawTL();
+
+/* audit (simulated values from the study plan) */
+const groups=['Non-EL','EL','Hispanic/Latino','Black','White','Asian','Econ. disadv.'];
+const M=[
+ {m:'BERT-base',q:[.78,.69],smd:[.02,-.18,-.09,-.11,.03,.04,-.08],dpd:[-.09,-.12,-.06],
+  v:'Do not ship as is. EL agreement falls below .70, and it under-scores both EL and Black writers past the review flag.'},
+ {m:'RoBERTa-base',q:[.81,.71],smd:[.01,-.14,-.07,-.08,.02,.03,-.06],dpd:[-.07,-.10,-.04],
+  v:'Most accurate overall, yet it under-scores EL writers (SMD −0.14) and misses parity. High accuracy did not mean fair.'},
+ {m:'GPT embeddings',q:[.74,.70],smd:[.01,-.07,-.04,-.05,.01,.02,-.03],dpd:[-.03,-.05,-.01],
+  v:'Lowest overall agreement, but the only model that passes all three checks in this simulation.'}
+];
+const f2=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2);
+const checks=r=>[r.q[1]>=.70,r.smd.every(x=>Math.abs(x)<=.10),r.dpd[1]>=-.05&&r.dpd[2]<=.05];
+const worst=r=>r.smd.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a,0);
+let sel=1;
+const tb=document.querySelector('#auditTable tbody'),det=document.getElementById('detail');
+const drawAudit=()=>{
+ tb.innerHTML=M.map((r,i)=>{const c=checks(r),n=c.filter(Boolean).length;const w=worst(r);
+  return `<tr class="${i===sel?'sel':''}" data-i="${i}" tabindex="0" aria-selected="${i===sel}"><td><b>${r.m}</b></td><td class="num">${r.q[0].toFixed(2)}</td><td class="num ${c[0]?'':'fail'}">${r.q[1].toFixed(2)}</td><td class="num ${Math.abs(w)>.10?'fail':''}">${f2(w)} (${groups[r.smd.indexOf(w)]})</td><td class="num ${c[2]?'':'fail'}">${f2(r.dpd[1])} to ${f2(r.dpd[2])}</td><td class="${n===3?'pass':'fail'}">${n} of 3</td></tr>`}).join('');
+ const r=M[sel],c=checks(r);
+ const lo=-.15,hi=.05,x=v=>((v-lo)/(hi-lo)*100).toFixed(1)+'%';
+ det.innerHTML=`<div>
+  <h3>${r.m}: agreement with human graders</h3>
+  <div class="bars">
+   <div class="r"><span>Non-EL</span><span class="track"><i style="width:${r.q[0]*100}%"></i><s style="left:70%"></s></span><b class="num">${r.q[0].toFixed(2)}</b></div>
+   <div class="r"><span>EL writers</span><span class="track"><i class="el" style="width:${r.q[1]*100}%"></i><s style="left:70%"></s></span><b class="num">${r.q[1].toFixed(2)}</b></div>
+  </div>
+  <p class="small">Dashed line marks the .70 minimum. Scale 0 to 1.</p>
+  <h3 style="margin-top:16px">EL parity across 8 settings × 5 seeds</h3>
+  <div class="dpd" role="img" aria-label="Parity range ${f2(r.dpd[1])} to ${f2(r.dpd[2])}">
+   <span class="band" style="left:${x(-.05)};right:calc(100% - ${x(.05)})"></span>
+   <span class="zero" style="left:${x(0)}"></span>
+   <span class="rng" style="left:${x(r.dpd[1])};width:calc(${x(r.dpd[2])} - ${x(r.dpd[1])})"></span>
+   <span class="pt" style="left:${x(r.dpd[0])}"></span>
+  </div>
+  <div class="axis"><span>−0.15</span><span>green = ±0.05 tolerance</span><span>+0.05</span></div>
+ </div>
+ <div>
+  <h3>Score shift by writer group (SMD)</h3>
+  <p class="small" style="margin:0">Red means the model scores the group lower than humans did. Outlined cells pass the ±0.10 flag.</p>
+  <div class="heat">${r.smd.map((v,j)=>{const a=Math.min(1,Math.abs(v)/.2)*.75+.06;const bg=v<0?`rgba(200,55,30,${a})`:`rgba(29,107,69,${a})`;return `<div class="cell ${Math.abs(v)>.10?'flag':''}" style="background:${bg}">${groups[j]}<b>${f2(v)}</b></div>`}).join('')}</div>
+  <p class="small" style="margin-top:14px">Checks: agreement for EL ${c[0]?'<span class="pass">pass</span>':'<span class="fail">fail</span>'} · score shift ${c[1]?'<span class="pass">pass</span>':'<span class="fail">fail</span>'} · parity ${c[2]?'<span class="pass">pass</span>':'<span class="fail">fail</span>'}</p>
+  <p class="verdict">${r.v}</p>
+ </div>`;
+};
+tb.addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;sel=+tr.dataset.i;drawAudit()});
+tb.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const tr=e.target.closest('tr');if(!tr)return;e.preventDefault();sel=+tr.dataset.i;drawAudit();tb.querySelector(`tr[data-i="${sel}"]`).focus()});
+drawAudit();
+
+/* text mining (simulated values from the study plan) */
+const yrs=[2021,2022,2023,2024,2025];
+const TP=[
+ {n:'Generative AI & LLMs',c:'#c8371e',s:[3,5,24,31,34],v:.30},
+ {n:'Academic integrity & assessment',c:'#e0913a',s:[6,6,14,15,14],v:.12},
+ {n:'Ethics, bias & policy',c:'#8c6d1f',s:[10,11,13,15,17],v:.08},
+ {n:'Perceptions & AI literacy',c:'#6b7f8f',s:[12,13,12,13,13],v:.38},
+ {n:'Intelligent tutoring & adaptive learning',c:'#1d6b45',s:[22,21,14,12,11],v:.51},
+ {n:'Learning analytics & prediction',c:'#2f5d8a',s:[21,20,13,11,9],v:.45}
+];
+const notes=[
+ 'Barely present before ChatGPT, then the largest theme within a year. Most of these papers are about how students write and study with chatbots.',
+ 'More than doubled once students could generate essays on demand. Plagiarism and new kinds of assessment dominate.',
+ 'Grew a little every year, from a side issue to a steady part of the field.',
+ 'Flat across all five years: research on what students and teachers think of AI kept a steady share.',
+ 'Was the field\'s largest theme in 2021, and lost about half its share as attention moved to generative AI.',
+ 'Fell from about a fifth of abstracts to under a tenth, the steepest relative drop of any theme.'
+];
+const tone=[.42,.44,.31,.27,.29];
+const words=[['chatgpt',.062],['generative_ai',.055],['large_language_model',.041],['student',.038],['writing',.030],['prompt',.024],['feedback',.022],['academic_integrity',.020],['assessment',.019],['higher_education',.018],['teacher',.016],['plagiarism',.013],['chatbot',.012],['policy',.011],['hallucination',.008],['creativity',.008]];
+let tsel=0;
+const lg=document.getElementById('legend'),mix=document.getElementById('mix');
+const drawTM=()=>{
+ lg.innerHTML=TP.map((t,i)=>`<button aria-pressed="${i===tsel}" data-i="${i}"><span class="sw" style="background:${t.c}"></span>${t.n}</button>`).join('');
+ mix.innerHTML=yrs.map((y,j)=>{const rest=100-TP.reduce((a,t)=>a+t.s[j],0);
+  return `<div class="r"><span>${y}</span><span class="stackbar">${TP.map((t,i)=>`<i class="${i===tsel?'':'dim'}" style="width:${t.s[j]}%;background:${t.c}" title="${t.n}, ${y}: ${t.s[j]}%"></i>`).join('')}<i class="dim" style="width:${rest}%;background:var(--mute)" title="Other themes, ${y}: ${rest}%"></i></span><b class="num">${TP[tsel].s[j]}%</b></div>`}).join('');
+ const t=TP[tsel];
+ document.getElementById('selName').textContent=t.n;
+ document.getElementById('selRead').textContent=t.s[0]+'% → '+t.s[4]+'%';
+ document.getElementById('selText').textContent=notes[tsel];
+ document.getElementById('selTone').textContent='Average tone of abstracts in this theme: '+t.v.toFixed(2)+(t.v<.2?', close to neutral.':', positive.');
+};
+lg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tsel=+b.dataset.i;drawTM()});
+drawTM();
+document.getElementById('tone').innerHTML=yrs.map((y,j)=>`<div><b>${tone[j].toFixed(2)}</b><i class="${y>=2023?'post':''}" style="height:${Math.round(tone[j]/.5*100)}px"></i><span>${y}</span></div>`).join('');
+/* Klarna brief */
+const OP=[
+ {t:'Pull back',s:'Return to agencies',v:'Rejected',c:'var(--brick)',d:'Throws away a real lead. Six-week image cycles come back, costs rise again, and rivals that keep using AI react to shopping moments faster than Klarna can.'},
+ {t:'Scale as is',s:'Keep cost as the main goal',v:'Rejected',c:'var(--brick)',d:'Savings keep growing for a while, but AI-written copy drifts toward the category average and shoppers stop recalling Klarna at checkout. It repeats the customer-service mistake, only more slowly.'},
+ {t:'Scale, but redirect',s:'My recommendation',v:'Recommended',c:'var(--ok)',d:'AI runs production, versioning and testing; a protected human team owns brand meaning. The scorecard moves from cost saved to recall, conversion and customer lifetime value, and AI is connected to Klarna\'s own shopping data, which rivals cannot buy.'}
+];
+let osel=2;
+const opts=document.getElementById('opts'),optOut=document.getElementById('optOut');
+const drawOpts=()=>{
+ opts.innerHTML=OP.map((o,i)=>`<button aria-pressed="${i===osel}" data-i="${i}">${o.t}<small>${o.s}</small></button>`).join('');
+ const o=OP[osel];
+ optOut.innerHTML=`<span class="ver" style="background:${o.c}">${o.v}</span><p class="verdict" style="font-weight:400">${o.d}</p>`;
+};
+opts.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;osel=+b.dataset.i;drawOpts()});
+drawOpts();
+const VR=[
+ ['AI tools',1,0,0,'No lasting edge'],
+ ['In-house workflows and prompts',1,1,.5,'Temporary'],
+ ['Shopping data: 111M consumers, 790K merchants',1,1,1,'Lasting'],
+ ['Brand distinctiveness',1,1,1,'Lasting if protected']
+];
+const mk=v=>v===1?'<span class="yes">Yes</span>':v===0?'<span class="no">No</span>':'Partly';
+document.getElementById('vrio').innerHTML=VR.map(([r,a,b,c,v])=>`<tr><td><b>${r}</b></td><td>${mk(a)}</td><td>${mk(b)}</td><td>${mk(c)}</td><td>${v}</td></tr>`).join('');
+
+/* DHL delay messages (examples) */
+const CA=[
+ {t:'Severe weather',s:'At the departure airport',w:'Your shipment from Frankfurt is delayed by severe weather at the departure airport.',e:'It is now expected on Thursday instead of Tuesday.',a:'We have rebooked it on the first available flight.',n:'We will update you within 24 hours. If Thursday does not work, our team can discuss other routing.'},
+ {t:'Customs check',s:'A document is missing',w:'Customs needs the commercial invoice for your shipment before it can be released.',e:'Delivery is likely to move back by one day, to Wednesday.',a:'We have asked the sender for the invoice and will submit it as soon as it arrives.',n:'We will update you within 12 hours, or sooner once customs clears it.'},
+ {t:'Missed connection',s:'Late inbound flight',w:'Your shipment missed its connecting flight because the inbound flight landed late.',e:'It is now expected one day later, on Friday.',a:'It is booked on tomorrow morning\'s connection and has priority loading.',n:'We will confirm when it departs. Reply to this message to choose a safe place for delivery.'}
+];
+let csel=0;
+const cz=document.getElementById('causes'),msg=document.getElementById('msg');
+const drawMsg=()=>{
+ cz.innerHTML=CA.map((c,i)=>`<button aria-pressed="${i===csel}" data-i="${i}">${c.t}<small>${c.s}</small></button>`).join('');
+ const c=CA[csel];
+ msg.innerHTML=`<dl><dt>What happened</dt><dd>${c.w}</dd><dt>What it means for you</dt><dd>${c.e}</dd><dt>What we are doing</dt><dd>${c.a}</dd><dt>Next update</dt><dd>${c.n}</dd></dl>`;
+};
+cz.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;csel=+b.dataset.i;drawMsg()});
+drawMsg();
+
+const wmx=.062,wmn=.008;
+document.getElementById('words').innerHTML=words.map(([w,p])=>`<span style="font-size:${14+(p-wmn)/(wmx-wmn)*20}px;font-weight:${p>=.03?700:400}" title="${w}: ${p.toFixed(3)}">${w}</span>`).join('');
+}
+</script>
+</body>
+</html>
